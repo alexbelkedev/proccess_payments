@@ -12,6 +12,7 @@ import io.camunda.zeebe.client.ZeebeClient;
 import io.camunda.zeebe.spring.client.annotation.Deployment;
 
 @SpringBootApplication
+@Deployment(resources = "classpath:process-payments.bpmn")
 public class ProcessPaymentsApplication implements CommandLineRunner {
 
     private static final Logger LOG = LoggerFactory.getLogger(ProcessPaymentsApplication.class);
