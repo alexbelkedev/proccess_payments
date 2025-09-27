@@ -7,7 +7,7 @@
     <bpmn:sequenceFlow id="Flow_1ihedac" sourceRef="StartEvent_1" targetRef="Activity_1f4cem6" />
     <bpmn:scriptTask id="Activity_1f4cem6" name="Prepare transaction">
       <bpmn:extensionElements>
-        <zeebe:script expression="=total * 1.1" resultVariable="totalWithTax" />
+        <zeebe:script expression="=total * 1.2" resultVariable="totalWithTax" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1ihedac</bpmn:incoming>
       <bpmn:outgoing>Flow_01pshrs</bpmn:outgoing>
