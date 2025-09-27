@@ -1,15 +1,14 @@
 package io.camunda.demo.process_payments;
 
-import java.util.Map;
+import io.camunda.zeebe.client.ZeebeClient;
+import io.camunda.zeebe.spring.client.annotation.Deployment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import io.camunda.zeebe.client.ZeebeClient;
-import io.camunda.zeebe.spring.client.annotation.Deployment;
+import java.util.Map;
 
 @SpringBootApplication
 @Deployment(resources = "classpath:process-payments.bpmn")
@@ -17,8 +16,11 @@ public class ProcessPaymentsApplication implements CommandLineRunner {
 
     private static final Logger LOG = LoggerFactory.getLogger(ProcessPaymentsApplication.class);
 
-    @Autowired
-    private ZeebeClient zeebeClient;
+    private final ZeebeClient zeebeClient;
+
+    public ProcessPaymentsApplication(ZeebeClient zeebeClient) {
+        this.zeebeClient = zeebeClient;
+    }
 
     public static void main(String[] args) {
         SpringApplication.run(ProcessPaymentsApplication.class, args);
